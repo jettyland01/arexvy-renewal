@@ -446,8 +446,8 @@ p,li{text-wrap:pretty}
 .lead{text-wrap:wrap}
 @media (max-width:767px){
   .sent,.callout__text p,.note span,.vax__sub,.srow__list li,.foot-notes p,.point__fn li{text-wrap:balance}
-  .callout{padding-top:64px}
-  .callout__crown{top:18px;right:18px}
+  .callout{padding:40px 24px}
+  .callout__crown{width:24px;top:14px;right:14px}
   .vax__sub{font-size:11px;line-height:1.5}
 }
 .table td .sent.gap{margin-top:1.1em}
