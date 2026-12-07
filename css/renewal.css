@@ -795,3 +795,25 @@ sup{position:relative;top:-.9em;margin-left:1px;font-size:8px;line-height:0;lett
 /* 안전성 정보 표: 칸을 구분하던 연보라 배경을 흰색으로 */
 .srow__list li:nth-child(even){background:#fff}
 @media (min-width:1081px){.srow--alt .srow__label{background:#fff}}
+
+/* ---------- (8) 모바일 정리 (2026-12-07) ---------- */
+@media (max-width:720px){
+  /* 사용상의 주의사항: 오른쪽 끝을 맞춤 */
+  .warn__body{text-align:justify;text-justify:inter-character;word-break:break-all}
+  /* 약어 설명: 작은 글씨, 위·아래 여백 축소 */
+  .sec.info{padding-bottom:20px}
+  .foot-abbr{padding:0 0 20px;font-size:10px;line-height:1.5}
+  .sub .foot-abbr{padding-top:0}
+  /* 푸터 하단 링크: 한 줄로 */
+  .footer__links{padding:14px 0}
+  .footer__links .container{flex-wrap:nowrap;justify-content:space-between;gap:0;font-size:min(12px,2.95vw);white-space:nowrap}
+  /* 히어로: 폐 이미지가 첫 화면에 보이도록 위로 */
+  .hero__stage{margin-top:-20vw}
+  /* 서브페이지 상단 여백 축소 */
+  .sub-main{padding-top:var(--header-h)}
+  .sub .s-about{padding-top:36px}
+  /* 콜아웃 로고: 글자와 겹치지 않게 위 가운데로 */
+  .callout__crown{position:static;order:-1;width:30px;height:auto;margin:0 auto -4px}
+  /* 맨 위로 버튼: 화살표가 보이도록 */
+  .btn-top{background:var(--c-purple)}
+}
