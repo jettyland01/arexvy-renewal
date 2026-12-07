@@ -437,3 +437,16 @@ dialog.dialog-site::backdrop{background:rgba(42,26,74,.45)}
 }
 /* 바이러스 확대 이미지 연결선 끝 원형 마커 (Figma 'Info Card 02' x1233 y517 22px, 폐 박스 기준 %) */
 .hero__marker{position:absolute;left:35.97%;top:52.53%;width:2.398%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);overflow:visible}
+
+/* ---- 2026-12-07 typography polish: even line spacing & meaningful wraps ---- */
+.nw{white-space:nowrap}
+.sent{display:block}
+h1,h2,h3,.h2,.callout__text strong,.eff__head,.vax__name,.vax__type,.vax__sub,.hero__slogan{text-wrap:balance}
+p,li{text-wrap:pretty}
+.lead{text-wrap:wrap}
+@media (max-width:767px){
+  .sent,.callout__text p,.note span,.vax__sub,.srow__list li,.foot-notes p,.point__fn li{text-wrap:balance}
+  .callout{padding-top:64px}
+  .callout__crown{top:18px;right:18px}
+  .vax__sub{font-size:11px;line-height:1.5}
+}
