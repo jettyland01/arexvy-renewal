@@ -451,3 +451,211 @@ p,li{text-wrap:pretty}
   .vax__sub{font-size:11px;line-height:1.5}
 }
 .table td .sent.gap{margin-top:1.1em}
+
+
+/* =========================================================
+   2026-12-07 Figma 동기화 (아렉스비_MAIN / 아렉스비_SUB, 1920 기준 실측값)
+   - 폰트: Gmarket Sans (Medium 500 / Bold 700 두 굵기만 사용)
+   - 이 블록은 파일 맨 끝에 두고, 화면 폭별 값은 반드시 미디어쿼리 안에만 둔다
+     (위쪽 태블릿·모바일 규칙과 섞이지 않게 하기 위함)
+   ========================================================= */
+
+/* ---------- 공통: 폰트 ---------- */
+body{font-family:'Gmarket Sans','Paperlogy','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:500}
+b,strong{font-weight:700}
+sup{font-weight:inherit}
+
+/* ---------- 공통: 헤더 (보라색 바) ---------- */
+.gnb{top:0}
+.gnb__bar{width:100%;max-width:none;margin:0;border-radius:0;background:#592C82;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.gnb.is-scrolled .gnb__bar{box-shadow:0 6px 20px rgba(42,26,74,.22)}
+.gnb__link{color:#fff;font-weight:700}
+.gnb__link:hover,.gnb__link.is-on{background:rgba(255,255,255,.14);color:#fff}
+.gnb__menu{color:#fff}
+.gnb__menu-ico{filter:brightness(0) invert(1)}
+
+/* ---------- 공통: References & Safety Information 토글 ---------- */
+.refs__summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:4px 0;cursor:pointer;list-style:none}
+.refs__summary::-webkit-details-marker{display:none}
+.refs__label{font-size:18px;line-height:1.6;font-weight:700;color:#555066}
+.refs__btn{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid #C7C2D6;color:#555066}
+.refs__btn svg{width:20px;height:20px;transition:transform .2s}
+.refs__toggle[open] .refs__btn svg{transform:rotate(180deg)}
+.refs__body{margin-top:12px}
+.home .refs{background:#F2F2F2}
+.home .refs__label{color:#505050}
+
+/* ---------- 공통: 푸터 회사명/주소 ---------- */
+.footer,.footer__links,.refs{letter-spacing:0}
+.footer__co b{margin-right:2px}
+.footer__co .addr{font-size:.875em}
+
+/* ---------- 메인: 기본 정보 제목의 위아래 막대 제거 ---------- */
+.info__title::before,.info__title::after{display:none}
+
+/* ---------- 메인: 핵심 정보 블록 (번호 배지 + 제목 한 줄, 본문은 왼쪽 끝에서 시작) ---------- */
+.point{display:block}
+.point__head{display:flex;align-items:center;gap:16px}
+.point__no{flex:none;display:grid;place-items:center;width:52px;height:52px;padding:0;border-radius:14px;background:#5B008C;color:#fff;font-size:28px;line-height:1;font-weight:700}
+.point,.point:last-child{border-color:rgba(91,0,140,.18)}
+.point__fn{color:#7A7590}
+.points::before{background:linear-gradient(180deg,#fff 0%,#F5F1FC 30%,#fff 100%)}
+
+/* ---------- 메인 히어로: 확대 이미지·연결선 ---------- */
+.hero__title .ln-2::after{background:linear-gradient(90deg,rgba(159,231,224,.65),rgba(217,198,255,.65))}
+.hero__virus{left:10.323%;border:1px solid #5B008C}
+.hero__marker{left:38.478%;top:57.504%}
+
+/* =========================================================
+   PC ≥1081
+   ========================================================= */
+@media (min-width:1081px){
+  :root{--header-h:108px}
+
+  /* 헤더 */
+  .gnb__bar{height:108px;gap:32px;padding:0 max(32px,calc((100% - 1518px)/2))}
+  .gnb__nav,.gnb__list{gap:10px}
+
+  /* 플로팅 '병의원 찾기' */
+  .quick{width:97px;padding:16px 8px;border-radius:8px;background:linear-gradient(180deg,#fff 50%,#EFE5F6 100%);box-shadow:0 0 16px rgba(0,0,0,.25)}
+  .quick__crown{width:41px;margin:0 auto 7px}
+  .quick__text{font-size:13px;line-height:18px;letter-spacing:0;color:#592C82}
+  .quick__text span{display:block;white-space:nowrap}
+  .quick__arrow{margin:8px auto 0}
+
+  /* ----- 메인 히어로 (1920 좌표를 --u 로 환산) ----- */
+  .home{letter-spacing:0}
+  .hero{--u:calc(var(--stage)/1920);padding:calc(316*var(--u)) 0 calc(var(--stage)*.05)}
+  .hero__bg::after{height:calc(180*var(--u))}
+  .hero__title{font-size:max(56px,calc(104.35*var(--u)));line-height:1.169;font-weight:700;letter-spacing:-.03em;color:#2E2C52}
+  .hero__title .ln-1{font-size:.8em;line-height:1.15}
+  .hero__title .ln-2::after{left:-.067em;right:.02em;bottom:.086em;height:.3655em;border-radius:8px}
+  .hero__title sup,.hero__slogan sup,.hero__desc strong sup{position:relative;font-size:max(8px,calc(8*var(--u)));line-height:1.18;letter-spacing:-.05em;font-weight:700;vertical-align:top}
+  .hero__title sup{top:calc(19*var(--u));margin-left:calc(-2*var(--u));color:#5B008C}
+  .hero__slogan{margin-top:calc(18.3*var(--u));font-size:max(28px,calc(44.5*var(--u)));line-height:1.18;letter-spacing:-.05em}
+  .hero__slogan sup{top:calc(5.7*var(--u));margin-left:calc(3*var(--u));color:#0DA5B3}
+  .hero__desc{margin-top:calc(42.7*var(--u));font-size:max(18px,calc(25*var(--u)));line-height:1.4;letter-spacing:0;color:#2E2C52}
+  .hero__desc>sup{position:relative;top:-2.05em;font-size:max(7px,calc(7*var(--u)));line-height:1;vertical-align:baseline}
+  .hero__desc strong{font-size:1.6em;line-height:1.375;font-weight:700;letter-spacing:0}
+  .hero__desc strong sup{top:calc(9.4*var(--u));margin-left:calc(4*var(--u))}
+  .hero__fn{margin-top:calc(12*var(--u));font-size:max(11px,calc(11*var(--u)));line-height:1.364;color:#B8B8B8}
+  .hero__fn sup{font-size:.82em;margin-right:.25em;vertical-align:.25em}
+
+  /* ----- 메인 핵심 정보 ----- */
+  .points{padding:29px 0 101px}
+  .point{margin:0 -37px 0 -36px;padding:30px 0 64px}
+  .point__title{font-size:38px;line-height:52px;letter-spacing:0;color:#2A1A4A}
+  .point__desc{margin-top:15px;font-size:25px;line-height:41.5px;letter-spacing:0}
+  .point__fn{margin-top:10px;gap:8px;font-size:15px;line-height:1.5}
+
+  /* ----- 메인 기본 정보 ----- */
+  .sec.info{padding:85px 0 120px}
+  .info__title{font-size:54px;line-height:65px;font-weight:700;gap:0}
+  .info__box{margin-top:50px}
+  .info__summary{height:95px;border-radius:50px;font-size:38px;line-height:49px}
+  .table{margin-top:50px;border:1px solid #A886C4;border-radius:8px;font-size:25px;line-height:36px}
+  .table th,.table td{padding:14.5px 42px 16px;border-bottom:1px solid #A886C4}
+  .table th{width:300px;padding-left:10px;padding-right:10px;font-size:28px;border-right:1px solid #A886C4}
+  .table td .sent.gap{margin-top:36px}
+  .warn{margin-top:49px}
+  .warn__title{margin-bottom:10px;font-size:36px;line-height:43px;font-weight:700}
+  .warn__body{font-size:20px;line-height:30px}
+  .foot-abbr{padding:0 0 100px;font-size:11px;line-height:16px;color:#505050}
+
+  /* ----- 메인/서브 References ----- */
+  .refs{padding:64px 0}
+  .home .refs__body{margin-top:4px}
+  .home .refs h2{margin-bottom:0;font-size:14px;line-height:18px;color:#505050}
+  .home .refs ol{font-size:14px;line-height:18px;color:#505050}
+  .home .refs hr{margin:16px 0 0;border:0}
+  .home .refs p{font-size:12px;line-height:18px;color:#505050}
+
+  /* ----- 서브 공통 ----- */
+  .sub-main{padding-top:var(--header-h)}
+  .sub .sec,.sub .sec--tight{padding:120px 0}
+  .h2{letter-spacing:-.02em}
+  .s-dose .sec__head,.s-vax .sec__head,.s-safety .sec__head{margin-bottom:48px}
+  .note{margin-top:48px;font-size:22px;line-height:1.6}
+  .s-safety .note{line-height:1.5}
+  .g1{top:66px}
+  .g2{top:-54px}
+  .g3{top:566px}
+  .g4{top:982px}
+
+  /* 서브 01 */
+  .callout{background:linear-gradient(90deg,rgba(247,242,253,.2),rgba(237,227,250,.2))}
+  .callout::before{right:-260px;top:-295px;background:radial-gradient(50% 50% at 48.45% 62.4%,rgba(215,192,245,.7),rgba(255,255,255,0))}
+  .callout__text p{font-size:29px;line-height:1.65}
+  .callout__text strong{margin-top:0;font-size:38px;line-height:1.65;letter-spacing:-.01em}
+
+  /* 서브 02 */
+  .dose__card{gap:40px}
+  .pill{height:55px;line-height:1.3}
+  .dose__bar{display:none}
+  .dose__tag{right:26px;top:54px;padding:5px 12px;font-size:22px}
+
+  /* 서브 03 */
+  .vax__name{margin-top:20px;letter-spacing:-.01em}
+  .vax__sub{margin-top:20px}
+
+  /* 서브 04 */
+  .eff{gap:34px}
+  .eff__card{padding-bottom:48px;border-radius:27.5px}
+  .eff__head{padding:34px 34px 31px;font-size:32px}
+  .gauge{margin-top:48px}
+  .gauge__num{align-items:flex-end;gap:3px;font-weight:700;letter-spacing:-.03em}
+  .gauge__num .n{font-size:109px;line-height:1.1}
+  .gauge__num .u{margin-top:0;font-size:46px;line-height:1.7;letter-spacing:-.01em}
+  .gauge__num .s{align-self:flex-start;margin-top:22px;margin-left:3px;font-size:17px;line-height:20px;letter-spacing:0}
+  .gauge__ci{margin-top:3px;font-size:17px;line-height:1.6}
+  .eff__count{margin-top:20px;font-size:18px;line-height:1.6}
+  .foot-notes{margin-top:56px;font-size:17px;line-height:1.55}
+
+  /* 서브 05 */
+  .stable{border-radius:24px;border-color:#E6DCF3}
+  .srow__label{line-height:1.4;letter-spacing:-.01em}
+}
+
+/* 히어로 문구 시작점: 1920 시안 기준 x=198 (컨테이너보다 29px 왼쪽) */
+@media (min-width:1600px){
+  .hero__copy{margin-left:-29px}
+}
+
+/* PC 넓은 화면에서만 메뉴 칸 너비 고정 (시안: 146×48, 22px) */
+@media (min-width:1281px){
+  .gnb__link{justify-content:center;min-width:146px;padding:0 12px;font-size:22px;line-height:25px}
+  .gnb__chev{width:20px;height:20px}
+  .gnb__logo img{width:225px}
+}
+
+/* =========================================================
+   푸터 실측값 (태블릿 이상)
+   ========================================================= */
+@media (min-width:768px){
+  .footer{background:#393939;padding:59px 0 60px;font-size:15px;line-height:21px}
+  .footer p+p{margin-top:13px;font-size:14px}
+  .footer__co{align-items:flex-start;gap:10px;margin-top:20px;font-size:16px;line-height:21px}
+  .footer__co img{align-self:center}
+  .footer__co .tag{padding:3px 4px 4px;font-size:14px;line-height:18px}
+  .footer__code{margin-top:19px;font-size:14px;line-height:18px;opacity:1}
+  .footer__links{padding:20px 0}
+  .footer__links .container{gap:20px 58px;font-size:16px;line-height:21px;color:#505050}
+}
+
+/* =========================================================
+   태블릿·모바일 ≤1080 : 헤더 바 / 번호 배지 크기만 보정
+   ========================================================= */
+@media (max-width:1080px){
+  .gnb__bar{height:64px;padding:0 16px 0 20px}
+  .m-nav{top:72px}
+  .point__head{gap:12px}
+  .point__no{width:44px;height:44px;border-radius:12px;font-size:22px}
+  .quick__text span{display:inline}
+}
+@media (max-width:767px){
+  .point__head{gap:10px}
+  .point__no{width:34px;height:34px;border-radius:9px;font-size:17px}
+  .point__desc{margin-top:12px}
+  .refs__label{font-size:15px}
+  .refs__btn{width:34px;height:34px}
+}
