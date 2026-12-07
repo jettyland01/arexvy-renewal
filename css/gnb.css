@@ -1,0 +1,33 @@
+/* AREXVY 리뉴얼 GNB – 기존 페이지(RSV란?/FAQ/404) 공용. 2026-12-07 */
+:root{--c-deep:#2A1A4A;--c-purple:#592C82;--c-accent:#8A3FD1;--c-body:#555066;--c-lav:#F4EEFA;--shadow:0 16px 48px rgba(89,44,130,.08)}
+.gnb,.gnb *,.m-nav,.m-nav *,.quick,.quick *{box-sizing:border-box}
+.gnb ul{margin:0;padding:0;list-style:none}
+.gnb img,.m-nav img,.quick img{display:block;height:auto}
+.gnb-spacer{height:110px}
+@media (max-width:1080px){.gnb-spacer{height:80px}body{padding-bottom:64px}}
+.gnb{position:fixed;top:16px;left:0;right:0;z-index:100;pointer-events:none}
+.gnb__bar{pointer-events:auto;max-width:1580px;width:calc(100% - 48px);margin:0 auto;height:72px;padding:0 48px;display:flex;align-items:center;gap:56px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:100px;box-shadow:0 10px 30px rgba(89,44,130,.10);transition:box-shadow .3s}
+.gnb.is-scrolled .gnb__bar{box-shadow:0 12px 34px rgba(89,44,130,.16)}
+.gnb__logo img{width:200px;height:auto}
+.gnb__nav{display:flex;gap:8px}
+.gnb__link{position:relative;display:flex;align-items:center;gap:6px;height:48px;padding:0 28px;font-size:20px;font-weight:600;color:var(--c-purple);border-radius:100px;background:none;border:0;transition:background .2s,color .2s}
+.gnb__link:hover,.gnb__link.is-on{background:var(--c-lav);color:var(--c-deep)}
+.gnb__item{position:relative}
+.gnb__sub{position:absolute;top:calc(100% + 8px);left:0;min-width:180px;padding:10px;background:#fff;border-radius:18px;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s}
+.gnb__item:hover .gnb__sub,.gnb__item.is-open .gnb__sub,.gnb__item:focus-within .gnb__sub{opacity:1;visibility:visible;transform:none}
+.gnb__sub a{display:block;padding:10px 16px;border-radius:12px;font-size:17px;font-weight:500;color:var(--c-body)}
+.gnb__sub a:hover{background:var(--c-lav);color:var(--c-purple)}
+.gnb__chev{width:14px;height:14px;transition:transform .2s}
+.gnb__item.is-open .gnb__chev{transform:rotate(180deg)}
+.gnb__menu{display:none;margin-left:auto;align-items:center;gap:6px;background:none;border:0;color:var(--c-purple);font-weight:600;font-size:15px}
+.gnb__menu span{display:block}
+.gnb__menu-ico{width:24px;height:24px}
+.m-nav{display:none}
+.quick{position:fixed;right:24px;top:52%;z-index:90;width:97px;padding:20px 8px 16px;background:#fff;border-radius:20px;box-shadow:0 12px 32px rgba(89,44,130,.16);text-align:center;transition:transform .2s}
+.quick:hover{transform:translateY(-3px)}
+.quick__crown{width:44px;margin:0 auto 8px}
+.quick__text{display:block;font-size:13px;line-height:1.35;font-weight:700;color:var(--c-purple)}
+.quick__arrow{width:31px;margin:10px auto 0}
+@media (max-width:1280px){.gnb__bar{gap:28px;padding:0 32px}.gnb__logo img{width:170px}.gnb__link{font-size:18px;padding:0 20px}}
+@media (max-width:1080px){.gnb{top:10px}.gnb__bar{height:60px;width:calc(100% - 24px);padding:0 12px 0 20px}.gnb__logo img{width:140px}.gnb__nav{display:none}.gnb__menu{display:flex}.m-nav{display:block;position:fixed;left:12px;right:12px;top:78px;z-index:99;padding:12px;background:#fff;border-radius:24px;box-shadow:0 20px 50px rgba(89,44,130,.18);opacity:0;visibility:hidden;transform:translateY(-8px);transition:.2s}.m-nav.is-open{opacity:1;visibility:visible;transform:none}.m-nav a,.m-nav button{display:flex;width:100%;align-items:center;justify-content:space-between;padding:16px 18px;border:0;background:none;border-radius:14px;font-size:18px;font-weight:600;color:var(--c-purple);text-align:left}.m-nav a:hover,.m-nav button:hover{background:var(--c-lav)}.m-nav__sub{display:none;padding:0 0 6px 14px}.m-nav__sub a{font-size:16px;font-weight:500;color:var(--c-body);padding:12px 18px}.m-nav__grp.is-open .m-nav__sub{display:block}.m-nav__grp.is-open svg{transform:rotate(180deg)}.quick{top:auto;bottom:0;right:0;left:0;width:auto;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;box-shadow:0 -8px 24px rgba(89,44,130,.14)}.quick:hover{transform:none}.quick__crown{width:28px;margin:0}.quick__text{font-size:16px}.quick__text br{display:none}.quick__arrow{margin:0;width:26px}}
+.gnb__list{display:flex;gap:8px}
