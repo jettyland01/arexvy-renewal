@@ -31,3 +31,32 @@
 @media (max-width:1280px){.gnb__bar{gap:28px;padding:0 32px}.gnb__logo img{width:170px}.gnb__link{font-size:18px;padding:0 20px}}
 @media (max-width:1080px){.gnb{top:10px}.gnb__bar{height:60px;width:calc(100% - 24px);padding:0 12px 0 20px}.gnb__logo img{width:140px}.gnb__nav{display:none}.gnb__menu{display:flex}.m-nav{display:block;position:fixed;left:12px;right:12px;top:78px;z-index:99;padding:12px;background:#fff;border-radius:24px;box-shadow:0 20px 50px rgba(89,44,130,.18);opacity:0;visibility:hidden;transform:translateY(-8px);transition:.2s}.m-nav.is-open{opacity:1;visibility:visible;transform:none}.m-nav a,.m-nav button{display:flex;width:100%;align-items:center;justify-content:space-between;padding:16px 18px;border:0;background:none;border-radius:14px;font-size:18px;font-weight:600;color:var(--c-purple);text-align:left}.m-nav a:hover,.m-nav button:hover{background:var(--c-lav)}.m-nav__sub{display:none;padding:0 0 6px 14px}.m-nav__sub a{font-size:16px;font-weight:500;color:var(--c-body);padding:12px 18px}.m-nav__grp.is-open .m-nav__sub{display:block}.m-nav__grp.is-open svg{transform:rotate(180deg)}.quick{top:auto;bottom:0;right:0;left:0;width:auto;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;box-shadow:0 -8px 24px rgba(89,44,130,.14)}.quick:hover{transform:none}.quick__crown{width:28px;margin:0}.quick__text{font-size:16px}.quick__text br{display:none}.quick__arrow{margin:0;width:26px}}
 .gnb__list{display:flex;gap:8px}
+/* ===== 2026-12-07 Figma 동기화: 보라색 헤더 바 + 병의원 찾기 버튼 (renewal.css 와 같은 값) ===== */
+.gnb,.m-nav,.quick{font-family:'Gmarket Sans','Paperlogy','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:0}
+.gnb{top:0}
+.gnb__bar{width:100%;max-width:none;margin:0;border-radius:0;background:#592C82;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.gnb.is-scrolled .gnb__bar{box-shadow:0 6px 20px rgba(42,26,74,.22)}
+.gnb__link{color:#fff;font-weight:700}
+.gnb__link:hover,.gnb__link.is-on{background:rgba(255,255,255,.14);color:#fff}
+.gnb__menu{color:#fff}
+.gnb__menu-ico{filter:brightness(0) invert(1)}
+@media (min-width:1081px){
+  .gnb-spacer{height:108px}
+  .gnb__bar{height:108px;gap:32px;padding:0 max(32px,calc((100% - 1518px)/2))}
+  .gnb__nav,.gnb__list{gap:10px}
+  .quick{width:97px;padding:16px 8px;border-radius:8px;background:linear-gradient(180deg,#fff 50%,#EFE5F6 100%);box-shadow:0 0 16px rgba(0,0,0,.25)}
+  .quick__crown{width:41px;margin:0 auto 7px}
+  .quick__text{font-size:13px;line-height:18px;color:#592C82}
+  .quick__text span{display:block;white-space:nowrap}
+  .quick__arrow{margin:8px auto 0}
+}
+@media (min-width:1281px){
+  .gnb__link{justify-content:center;min-width:146px;padding:0 12px;font-size:22px;line-height:25px}
+  .gnb__chev{width:20px;height:20px}
+  .gnb__logo img{width:225px}
+}
+@media (max-width:1080px){
+  .gnb-spacer{height:64px}
+  .gnb__bar{height:64px;padding:0 16px 0 20px}
+  .m-nav{top:72px}
+}

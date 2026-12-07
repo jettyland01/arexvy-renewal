@@ -94,6 +94,29 @@
     gauges.forEach(fillGauge);
   }
 
+  /* Hero: 줄 끝 맞춤 — 같은 묶음(data-fit)의 줄 너비를 기준 줄(data-fit-ref)과 같게 글자 크기를 보정 */
+  var fitMq = window.matchMedia('(min-width:1081px)');
+  function fitHeroLines() {
+    var els = document.querySelectorAll('[data-fit]');
+    els.forEach(function (el) { el.style.fontSize = ''; });
+    if (!fitMq.matches) return;
+    els.forEach(function (el) {
+      var ref = document.querySelector('[data-fit-ref="' + el.getAttribute('data-fit') + '"]');
+      if (!ref) return;
+      var target = ref.getBoundingClientRect().width;
+      var w = el.getBoundingClientRect().width;
+      if (!target || !w) return;
+      var k = target / w;
+      if (k < 0.8 || k > 1.25) return;
+      el.style.fontSize = (parseFloat(window.getComputedStyle(el).fontSize) * k) + 'px';
+    });
+  }
+  fitHeroLines();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeroLines);
+  window.addEventListener('load', fitHeroLines);
+  var fitTimer;
+  window.addEventListener('resize', function () { clearTimeout(fitTimer); fitTimer = setTimeout(fitHeroLines, 150); });
+
   /* External site notice (same behaviour as live site) */
   var dialog = document.querySelector('.dialog-site');
   document.querySelectorAll('.appointmentUrl').forEach(function (a) {
