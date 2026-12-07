@@ -817,3 +817,10 @@ sup{position:relative;top:-.9em;margin-left:1px;font-size:8px;line-height:0;lett
   /* 맨 위로 버튼: 화살표가 보이도록 */
   .btn-top{background:var(--c-purple)}
 }
+
+/* 모바일 주의사항 글: 글자 단위로 줄을 꽉 채운 뒤 양쪽 정렬 → 자간·단어 간격이 벌어지지 않음 */
+@media (max-width:720px){
+  .warn__body{text-align:justify;text-justify:auto;text-wrap:wrap;word-break:break-all;overflow-wrap:anywhere}
+  .warn__body .nw{white-space:normal}
+  .btn-top img{transform:rotate(180deg)}
+}
