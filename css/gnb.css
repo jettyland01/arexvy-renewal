@@ -75,3 +75,6 @@
   .quick{top:62%;transform:translateY(var(--follow,0px));transition:box-shadow .2s;will-change:transform}
   .quick:hover{transform:translateY(calc(var(--follow,0px) - 3px))}
 }
+
+/* Gmarket Sans 세로 중앙 보정 (renewal.css 와 동일) */
+.gnb__link{padding-top:.16em}

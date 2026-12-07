@@ -708,3 +708,16 @@ sup{position:relative;top:-.62em;font-size:.58em;line-height:0;vertical-align:ba
   .quick{top:62%;transform:translateY(var(--follow,0px));transition:box-shadow .2s;will-change:transform}
   .quick:hover{transform:translateY(calc(var(--follow,0px) - 3px))}
 }
+
+
+/* 2026-12-07 (4) 상자와 글자의 세로 중앙 맞춤
+   Gmarket Sans 는 글자가 줄 상자 안에서 약간 위쪽에 놓여서, 상자·버튼과 나란히 두면 글자가 떠 보인다.
+   글자를 약 .08em 내려 보정한다. */
+.point__title,.refs__label{position:relative;top:.08em}
+.point__no,.pill,.gnb__link,.info__summary{padding-top:.16em}
+@media (min-width:1081px){
+  .dose__tag{padding:7px 12px 3px}
+}
+@media (min-width:768px){
+  .footer__co .tag{padding:4px 4px 2px}
+}
