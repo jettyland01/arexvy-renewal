@@ -778,3 +778,6 @@ sup{position:relative;top:-.9em;margin-left:1px;font-size:8px;line-height:0;lett
 .refs{padding:20px 0}
 .refs__toggle[open]{padding-bottom:20px}
 @media (max-width:720px){.refs{padding:14px 0}}
+
+/* 헤더 메뉴 선택 표시: 알약형 대신 12px 라운드 */
+.gnb__link{border-radius:12px}
