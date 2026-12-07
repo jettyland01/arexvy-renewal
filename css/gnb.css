@@ -42,7 +42,7 @@
 .gnb__menu-ico{filter:brightness(0) invert(1)}
 @media (min-width:1081px){
   .gnb-spacer{height:108px}
-  .gnb__bar{height:108px;gap:32px;padding:0 max(32px,calc((100% - 1518px)/2))}
+  .gnb__bar{height:108px;gap:32px;padding:0 max(32px,calc((100% - 1539px)/2))}
   .gnb__nav,.gnb__list{gap:10px}
   .quick{width:97px;padding:16px 8px;border-radius:8px;background:linear-gradient(180deg,#fff 50%,#EFE5F6 100%);box-shadow:0 0 16px rgba(0,0,0,.25)}
   .quick__crown{width:41px;margin:0 auto 7px}
