@@ -113,6 +113,18 @@
       el.style.fontSize = (parseFloat(window.getComputedStyle(el).fontSize) * k) + 'px';
     });
   }
+  /* Hero: 연결선 굵기를 확대 이미지 박스 테두리 굵기와 항상 같게 (SVG 확대/축소 비율 보정) */
+  function syncHeroStroke() {
+    var svg = document.querySelector('.hero__line'), box = document.querySelector('.hero__virus');
+    if (!svg || !box || !svg.getScreenCTM) return;
+    var m = svg.getScreenCTM(), bw = parseFloat(window.getComputedStyle(box).borderTopWidth) || 1;
+    if (!m || !m.a) return;
+    svg.querySelector('path').setAttribute('stroke-width', (bw / m.a).toFixed(4));
+  }
+  syncHeroStroke();
+  window.addEventListener('load', syncHeroStroke);
+  window.addEventListener('resize', syncHeroStroke);
+
   fitHeroLines();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeroLines);
   window.addEventListener('load', fitHeroLines);
