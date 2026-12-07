@@ -753,3 +753,28 @@ sup{position:relative;top:-.9em;margin-left:1px;font-size:8px;line-height:0;lett
 @media (min-width:768px){
   .footer__co .tag{padding:3px 4px}
 }
+
+
+/* ---------- (6) 라인 아이콘 통일 · 히어로 박스 · 콜아웃 페이드 · 게이지 숫자 (2026-12-07) ---------- */
+/* 아렉스비란? 아이콘: 한 가지 색, 같은 굵기의 선 */
+.ico-line{fill:none;stroke:var(--c-purple);stroke-width:3.6px;stroke-linecap:round;stroke-linejoin:round}
+.ico-line *{vector-effect:non-scaling-stroke}
+.dose__ico,.vax__ico{background:#F1EAFA;box-shadow:none}
+.dose__ico svg.ico-line{width:68%;height:68%}
+.dose__ico svg.ico-line--people{width:64%;height:64%;margin-top:15%}
+.vax__ico svg.ico-line{width:59%;height:59%}
+.dose__tag{left:50%;right:auto;top:12%;transform:translateX(-50%);white-space:nowrap}
+@media (max-width:1080px){.ico-line{stroke-width:3px}}
+@media (max-width:720px){.ico-line{stroke-width:2.4px}}
+/* 콜아웃 카드 원형 글로우: 가장자리까지 완전히 사라지게 */
+.callout::before{background:radial-gradient(circle closest-side,rgba(215,192,245,.7),rgba(215,192,245,0))}
+/* 게이지 숫자: 키 컬러 단색, 살짝 작게 */
+.gauge__num .n{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--c-purple)}
+@media (min-width:1081px){
+  .gauge__num .n{font-size:98px}
+  .gauge__num .u{font-size:42px}
+}
+/* References & Safety Information 단: 상하 여백 축소 */
+.refs{padding:20px 0}
+.refs__toggle[open]{padding-bottom:20px}
+@media (max-width:720px){.refs{padding:14px 0}}
