@@ -1,0 +1,107 @@
+/* AREXVY renewal – UI script (no dependencies) */
+(function () {
+  'use strict';
+  document.documentElement.classList.remove('no-js');
+
+  var gnb = document.querySelector('.gnb');
+  var btnTop = document.querySelector('.btn-top');
+
+  /* header shadow + top button */
+  function onScroll() {
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    if (gnb) gnb.classList.toggle('is-scrolled', y > 10);
+    if (btnTop) btnTop.classList.toggle('is-on', y > 400);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  if (btnTop) btnTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  /* PC dropdown (keyboard + click) */
+  document.querySelectorAll('.gnb__item--sub').forEach(function (item) {
+    var btn = item.querySelector('.gnb__link');
+    btn.addEventListener('click', function () {
+      var open = item.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    item.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { item.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (!item.contains(e.target)) { item.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); }
+    });
+  });
+
+  /* Mobile menu */
+  var menuBtn = document.querySelector('.gnb__menu');
+  var mNav = document.querySelector('.m-nav');
+  if (menuBtn && mNav) {
+    var ico = menuBtn.querySelector('img');
+    var label = menuBtn.querySelector('.gnb__menu-label');
+    menuBtn.addEventListener('click', function () {
+      var open = mNav.classList.toggle('is-open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+      if (ico) ico.src = ico.src.replace(open ? 'bars.svg' : 'close.svg', open ? 'close.svg' : 'bars.svg');
+      if (label) label.textContent = open ? '닫기' : '메뉴';
+    });
+    mNav.querySelectorAll('.m-nav__grp > button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var g = b.parentNode, open = g.classList.toggle('is-open');
+        b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+    mNav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { mNav.classList.remove('is-open'); menuBtn.setAttribute('aria-expanded', 'false'); });
+    });
+  }
+
+  /* Reveal on scroll + gauges */
+  var reveals = document.querySelectorAll('.reveal');
+  var gauges = document.querySelectorAll('.gauge');
+  function fillGauge(g) {
+    var bar = g.querySelector('.gauge__bar');
+    if (!bar || g.dataset.done) return;
+    var r = parseFloat(bar.getAttribute('r'));
+    var len = 2 * Math.PI * r;
+    var pct = parseFloat(g.dataset.value) / 100;
+    bar.style.strokeDasharray = len;
+    bar.style.strokeDashoffset = len * (1 - pct);
+    g.dataset.done = '1';
+  }
+  gauges.forEach(function (g) {
+    var bar = g.querySelector('.gauge__bar');
+    if (!bar) return;
+    var len = 2 * Math.PI * parseFloat(bar.getAttribute('r'));
+    bar.style.strokeDasharray = len;
+    bar.style.strokeDashoffset = len;
+  });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('is-in');
+          if (en.target.classList.contains('gauge')) fillGauge(en.target);
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(function (el) { io.observe(el); });
+    gauges.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('is-in'); });
+    gauges.forEach(fillGauge);
+  }
+
+  /* External site notice (same behaviour as live site) */
+  var dialog = document.querySelector('.dialog-site');
+  document.querySelectorAll('.appointmentUrl').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (dialog && typeof dialog.showModal === 'function') dialog.showModal();
+      setTimeout(function () {
+        window.open('https://goodoc.co.kr/hospitals?department=%EC%A0%84%EC%B2%B4&hospitalManagedTagIds=13', '_blank', 'noopener');
+        if (dialog && dialog.open) dialog.close();
+      }, 3000);
+    });
+  });
+})();
