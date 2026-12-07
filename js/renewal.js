@@ -66,6 +66,7 @@
     var pct = parseFloat(g.dataset.value) / 100;
     bar.style.strokeDasharray = len;
     bar.style.strokeDashoffset = len * (1 - pct);
+    var kn = g.querySelector('.gauge__knob'); if (kn) kn.style.transform = 'rotate(' + (pct * 360) + 'deg)';
     g.dataset.done = '1';
   }
   gauges.forEach(function (g) {
@@ -74,6 +75,7 @@
     var len = 2 * Math.PI * parseFloat(bar.getAttribute('r'));
     bar.style.strokeDasharray = len;
     bar.style.strokeDashoffset = len;
+    var kn = g.querySelector('.gauge__knob'); if (kn) kn.style.transform = 'rotate(0deg)';
   });
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
