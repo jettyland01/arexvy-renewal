@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   document.documentElement.classList.remove('no-js');
+  /* 각주 위치 계산(@property)을 지원하는 브라우저 표시 */
+  if (window.CSS && window.CSS.registerProperty) document.documentElement.classList.add('cssprop');
 
   var gnb = document.querySelector('.gnb');
   var btnTop = document.querySelector('.btn-top');

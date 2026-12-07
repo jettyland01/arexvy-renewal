@@ -725,3 +725,31 @@ sup{position:relative;top:-.62em;font-size:.58em;line-height:0;vertical-align:ba
 /* 드롭다운을 FAQs 메뉴 정중앙 아래에 맞춤 (.gnb ul{margin:0} 보다 우선하도록 선택자 강화) */
 .gnb .gnb__sub{left:50%;margin-left:-92px}
 .gnb .gnb__sub a{line-height:1.4}
+
+
+/* =========================================================
+   2026-12-07 (5) 각주 크기 통일 / 푸터·레퍼런스 폰트
+   ========================================================= */
+
+/* 각주: 큰 글씨 옆은 8px, 작은 주석 글씨 옆은 6px 로 통일.
+   윗선은 옆 글자의 윗선에 맞춘다: 옆 글자의 대문자 높이(--cap-h)를 부모 글자 크기로 계산해 물려받고,
+   각주 자신의 대문자 높이(.73em)와의 차이만큼 올린다. */
+@property --cap-h{syntax:'<length>';inherits:true;initial-value:0px}
+*:not(sup){--cap-h:.73em}
+sup{position:relative;top:-.9em;margin-left:1px;font-size:8px;line-height:0;letter-spacing:0;font-weight:inherit;vertical-align:baseline}
+.hero sup{font-size:8px;line-height:0;letter-spacing:0;vertical-align:baseline}
+.point__fn sup,.foot-notes sup,.hero__fn sup,.refs sup{font-size:6px}
+.cssprop sup,.cssprop .hero sup{top:calc(.73em - var(--cap-h))}
+.hero__fn sup{margin-left:0;margin-right:.3em}
+@media (min-width:1081px){
+  .hero__title sup,.hero__slogan sup,.hero__desc strong sup,.hero__desc>span sup{font-size:8px;line-height:0;letter-spacing:0;vertical-align:baseline}
+  .hero__fn sup{font-size:6px;vertical-align:baseline}
+  .cssprop .hero__title sup,.cssprop .hero__slogan sup,.cssprop .hero__desc strong sup,.cssprop .hero__desc>span sup,.cssprop .hero__fn sup{top:calc(.73em - var(--cap-h))}
+}
+
+/* 푸터와 레퍼런스는 Pretendard */
+.footer,.footer__links,.refs{font-family:'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+.refs__label{top:0}
+@media (min-width:768px){
+  .footer__co .tag{padding:3px 4px}
+}
