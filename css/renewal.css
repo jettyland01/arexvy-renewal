@@ -791,3 +791,7 @@ sup{position:relative;top:-.9em;margin-left:1px;font-size:8px;line-height:0;lett
   .hero__copy{margin-left:0}
   .point{margin-left:0;margin-right:0}
 }
+
+/* 안전성 정보 표: 칸을 구분하던 연보라 배경을 흰색으로 */
+.srow__list li:nth-child(even){background:#fff}
+@media (min-width:1081px){.srow--alt .srow__label{background:#fff}}
