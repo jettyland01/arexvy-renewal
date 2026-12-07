@@ -535,11 +535,11 @@ sup{font-weight:inherit}
   .hero__slogan{margin-top:calc(18.3*var(--u));font-size:max(28px,calc(44.5*var(--u)));line-height:1.18;letter-spacing:-.05em}
   .hero__slogan sup{top:calc(5.7*var(--u));margin-left:calc(3*var(--u));color:#0DA5B3}
   .hero__desc{margin-top:calc(42.7*var(--u));font-size:max(18px,calc(25*var(--u)));line-height:1.4;letter-spacing:0;color:#2E2C52}
-  .hero__desc>sup{position:relative;top:-2.05em;font-size:max(7px,calc(7*var(--u)));line-height:1;vertical-align:baseline}
+  .hero__desc>span sup{position:relative;top:-2.05em;font-size:max(7px,calc(7*var(--u)));line-height:1;vertical-align:baseline}
   .hero__desc strong{font-size:1.6em;line-height:1.375;font-weight:700;letter-spacing:0}
   .hero__desc strong sup{top:calc(9.4*var(--u));margin-left:calc(4*var(--u))}
   .hero__fn{margin-top:calc(12*var(--u));font-size:max(11px,calc(11*var(--u)));line-height:1.364;color:#B8B8B8}
-  .hero__fn sup{font-size:.82em;margin-right:.25em;vertical-align:.25em}
+  .hero__fn sup{top:0;font-size:.82em;margin-right:.25em;vertical-align:.25em}
 
   /* ----- 메인 핵심 정보 ----- */
   .points{padding:29px 0 101px}
@@ -659,3 +659,25 @@ sup{font-weight:inherit}
   .refs__label{font-size:15px}
   .refs__btn{width:34px;height:34px}
 }
+
+
+/* =========================================================
+   2026-12-07 (2) 각주 위치 고정 / 히어로 줄 끝 맞춤 / 확대 이미지 등장 효과
+   ========================================================= */
+
+/* 각주(위첨자): vertical-align:super 는 폰트마다 올라가는 높이가 달라서 쓰지 않는다.
+   글자 크기 기준 고정값으로 올려 어떤 폰트에서도 같은 자리에 놓이게 한다. */
+sup{position:relative;top:-.62em;font-size:.58em;line-height:0;vertical-align:baseline}
+
+/* 히어로: 줄 끝 맞춤 대상 (실제 크기 보정은 js/renewal.js 의 fitHeroLines) */
+@media (min-width:1081px){
+  [data-fit],[data-fit-ref]{display:inline-block;white-space:nowrap}
+}
+
+/* 히어로 확대 이미지: 원형 → 선 → 이미지 순서로 등장 */
+.hero__marker{animation:heroDot .5s cubic-bezier(.2,.8,.2,1) .5s both}
+.hero__line path{stroke-dasharray:1;animation:heroLine .7s ease-in-out 1s both}
+.hero__virus{animation:heroVirus .6s ease 1.7s both}
+@keyframes heroDot{from{opacity:0;transform:translate(-50%,-50%) scale(.2)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes heroLine{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes heroVirus{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
