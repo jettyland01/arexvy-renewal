@@ -85,3 +85,6 @@
 
 /* 푸터와 레퍼런스는 Pretendard (renewal.css 와 동일) */
 footer,.references{font-family:'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+
+/* 헤더 메뉴 선택 표시: 알약형 대신 12px 라운드 */
+.gnb__link{border-radius:12px}
