@@ -690,3 +690,21 @@ sup{position:relative;top:-.62em;font-size:.58em;line-height:0;vertical-align:ba
   .gnb__sub{top:calc(100% + 30px)}
   .gnb__item--sub::after{content:"";position:absolute;left:0;right:0;top:100%;height:30px}
 }
+
+
+/* =========================================================
+   2026-12-07 (3) 히어로 각주 위치 / 병의원 찾기 버튼 따라오기 / 약어 줄 여백
+   ========================================================= */
+@media (min-width:1081px){
+  /* "4,5": 윗선을 V 글자 윗선에 맞추고 오른쪽으로 조금 띄움 */
+  .hero__title sup{top:calc(8*var(--u));margin-left:calc(4*var(--u))}
+  /* 약어 줄 위아래 여백 축소 */
+  .sec.info{padding-bottom:32px}
+  .foot-abbr{padding-bottom:56px}
+}
+
+/* 병의원 찾기 버튼: 조금 더 아래에 두고, 스크롤을 한 박자 늦게 따라오게 함 (js/renewal.js followQuick) */
+@media (min-width:1081px){
+  .quick{top:62%;transform:translateY(var(--follow,0px));transition:box-shadow .2s;will-change:transform}
+  .quick:hover{transform:translateY(calc(var(--follow,0px) - 3px))}
+}

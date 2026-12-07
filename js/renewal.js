@@ -117,6 +117,28 @@
   var fitTimer;
   window.addEventListener('resize', function () { clearTimeout(fitTimer); fitTimer = setTimeout(fitHeroLines, 150); });
 
+  /* 병의원 찾기 버튼: 스크롤을 한 박자 늦게 따라오는 효과 (PC 전용) */
+  var quick = document.querySelector('.quick');
+  var quickMq = window.matchMedia('(min-width:1081px)');
+  var reduceMq = window.matchMedia('(prefers-reduced-motion:reduce)');
+  if (quick) {
+    var qCur = window.pageYOffset || 0, qRaf = null;
+    var followQuick = function () {
+      var target = window.pageYOffset || 0;
+      qCur += (target - qCur) * 0.12;
+      var off = qCur - target;
+      if (Math.abs(off) < 0.3) { off = 0; qCur = target; }
+      if (off > 140) off = 140;
+      if (off < -140) off = -140;
+      quick.style.setProperty('--follow', off.toFixed(1) + 'px');
+      qRaf = off === 0 ? null : window.requestAnimationFrame(followQuick);
+    };
+    window.addEventListener('scroll', function () {
+      if (!quickMq.matches || reduceMq.matches) { quick.style.removeProperty('--follow'); qCur = window.pageYOffset || 0; return; }
+      if (!qRaf) qRaf = window.requestAnimationFrame(followQuick);
+    }, { passive: true });
+  }
+
   /* External site notice (same behaviour as live site) */
   var dialog = document.querySelector('.dialog-site');
   document.querySelectorAll('.appointmentUrl').forEach(function (a) {
