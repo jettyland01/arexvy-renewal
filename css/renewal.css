@@ -721,3 +721,7 @@ sup{position:relative;top:-.62em;font-size:.58em;line-height:0;vertical-align:ba
 @media (min-width:768px){
   .footer__co .tag{padding:4px 4px 2px}
 }
+
+/* 드롭다운을 FAQs 메뉴 정중앙 아래에 맞춤 (.gnb ul{margin:0} 보다 우선하도록 선택자 강화) */
+.gnb .gnb__sub{left:50%;margin-left:-92px}
+.gnb .gnb__sub a{line-height:1.4}

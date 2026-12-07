@@ -78,3 +78,7 @@
 
 /* Gmarket Sans 세로 중앙 보정 (renewal.css 와 동일) */
 .gnb__link{padding-top:.16em}
+
+/* 드롭다운을 FAQs 메뉴 정중앙 아래에 맞춤 (.gnb ul{margin:0} 보다 우선하도록 선택자 강화) */
+.gnb .gnb__sub{left:50%;margin-left:-92px}
+.gnb .gnb__sub a{line-height:1.4}
